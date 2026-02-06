@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Profil - MarketPlace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== STYLES GÉNÉRAUX ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #f72585;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-color: #6c757d;
+            --success-color: #4cc9f0;
+            --danger-color: #ef233c;
+            --border-radius: 10px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background-color: #f9fafb;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent-color);
+        }
+        
+        .btn-accent:hover {
+            background-color: #d91a72;
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+        }
+        
+        .message.error {
+            background-color: rgba(239, 35, 60, 0.1);
+            border-left: 4px solid var(--danger-color);
+            color: var(--danger-color);
+        }
+        
+        .message.success {
+            background-color: rgba(76, 201, 240, 0.1);
+            border-left: 4px solid var(--success-color);
+            color: var(--success-color);
+        }
+        
+        /* ===== HEADER ===== */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+        
+        .logo-text span {
+            color: var(--primary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--primary-color);
+        }
+        
+        nav a.active {
+            color: var(--primary-color);
+        }
+        
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-color);
+            bottom: -5px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .cart-icon, .user-icon {
+            position: relative;
+            font-size: 1.3rem;
+            color: var(--dark-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .cart-icon:hover, .user-icon:hover {
+            color: var(--primary-color);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+        
+        .user-menu {
+            position: relative;
+        }
+        
+        .user-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            min-width: 200px;
+            display: none;
+            z-index: 1000;
+        }
+        
+        .user-dropdown.active {
+            display: block;
+        }
+        
+        .user-dropdown a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--dark-color);
+            transition: var(--transition);
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .user-dropdown a:last-child {
+            border-bottom: none;
+        }
+        
+        .user-dropdown a:hover {
+            background-color: #f8f9fa;
+            color: var(--primary-color);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+        
+        /* ===== STYLES SPÉCIFIQUES À LA PAGE PROFIL ===== */
+        .profile-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #f5f7ff 0%, #e6e9ff 100%);
+            min-height: calc(100vh - 200px);
+        }
+        
+        .profile-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .profile-header {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .profile-info h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .profile-role {
+            display: inline-block;
+            background-color: rgba(67, 97, 238, 0.1);
+            color: var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .profile-stats {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+        }
+        
+        .stat-label {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+        
+        .profile-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .profile-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .profile-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--secondary-color);
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .info-group {
+            margin-bottom: 20px;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        .info-value {
+            color: var(--gray-color);
+        }
+        
+        .btn-edit {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-edit:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-danger:hover {
+            background-color: #d90429;
+        }
+        
+        .products-list {
+            list-style: none;
+        }
+        
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .product-item:last-child {
+            border-bottom: none;
+        }
+        
+        .product-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+        
+        .product-price {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .product-status {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-left: 10px;
+        }
+        
+        .status-active {
+            background-color: rgba(76, 201, 240, 0.1);
+            color: var(--success-color);
+        }
+        
+        .status-sold {
+            background-color: rgba(239, 35, 60, 0.1);
+            color: var(--danger-color);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 70px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent-color);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #b0b7c3;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .footer-about p {
+            color: #b0b7c3;
+            margin-bottom: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            text-align: center;
+            color: #b0b7c3;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .profile-content {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px;
+            }
+            
+            .profile-stats {
+                justify-content: center;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-actions .btn {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .profile-section {
+                padding: 40px 0;
+            }
+            
+            .profile-header {
+                padding: 25px;
+            }
+            
+            .profile-card {
+                padding: 25px;
+            }
+            
+            .card-actions {
+                flex-direction: column;
+            }
+            
+            .btn-edit, .btn-danger {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-store logo-icon"></i>
+                <div class="logo-text">Market<span>Place</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="produits.html">Produits</a></li>
+                    <li><a href="publier.html">Vendre</a></li>
+                    <li><a href="about.html">À propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                
+                <div class="user-menu" id="userMenu">
+                    <div class="user-icon" id="userIconBtn">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="login.html" id="loginLink"><i class="fas fa-sign-in-alt"></i> Connexion</a>
+                        <a href="profile.html" id="profileLink" style="display: none;"><i class="fas fa-user"></i> Mon profil</a>
+                        <a href="mes-produits.html" id="myProductsLink" style="display: none;"><i class="fas fa-box"></i> Mes produits</a>
+                        <a href="logout.html" id="logoutLink" style="display: none;"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+                    </div>
+                </div>
+                
+                <a href="publier.html" class="btn btn-accent">Publier un article</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <div class="container profile-container">
+            <div id="authCheckMessage" class="message error" style="display: none;">
+                <p>Veuillez vous connecter pour accéder à cette page. <a href="login.html">Se connecter</a></p>
+            </div>
+            
+            <div id="profileContent" style="display: none;">
+                <!-- Header du profil -->
+                <div class="profile-header">
+                    <div class="profile-avatar" id="userAvatar">
+                        <!-- Initiales de l'utilisateur -->
+                    </div>
+                    
+                    <div class="profile-info">
+                        <h1 id="userName">Chargement...</h1>
+                        <span class="profile-role" id="userRole">Membre</span>
+                        
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <span class="stat-number" id="productsCount">0</span>
+                                <span class="stat-label">Produits</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="salesCount">0</span>
+                                <span class="stat-label">Ventes</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="memberSince">0</span>
+                                <span class="stat-label">Jours membre</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contenu du profil -->
+                <div class="profile-content">
+                    <!-- Informations personnelles -->
+                    <div class="profile-card">
+                        <h2><i class="fas fa-user-circle"></i> Informations personnelles</h2>
+                        
+                        <div class="info-group">
+                            <span class="info-label">Nom complet</span>
+                            <span class="info-value" id="profileName">Chargement...</span>
+                        </div>
+                        
+                        <div class="info-group">
+                            <span class="info-label">Adresse email</span>
+                            <span class="info-value" id="profileEmail">Chargement...</span>
+                        </div>
+                        
+                        <div class="info-group">
+                            <span class="info-label">Téléphone</span>
+                            <span class="info-value" id="profilePhone">Non renseigné</span>
+                        </div>
+                        
+                        <div class="info-group">
+                            <span class="info-label">Membre depuis</span>
+                            <span class="info-value" id="profileSince">Chargement...</span>
+                        </div>
+                        
+                        <div class="card-actions">
+                            <button class="btn-edit" id="editProfileBtn">
+                                <i class="fas fa-edit"></i> Modifier le profil
+                            </button>
+                            <button class="btn-danger" id="deleteAccountBtn">
+                                <i class="fas fa-trash-alt"></i> Supprimer le compte
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Mes produits récents -->
+                    <div class="profile-card">
+                        <h2><i class="fas fa-box"></i> Mes produits récents</h2>
+                        
+                        <ul class="products-list" id="userProducts">
+                            <li class="product-item">
+                                <div class="product-info">
+                                    <h3>Chargement des produits...</h3>
+                                </div>
+                            </li>
+                        </ul>
+                        
+                        <div class="card-actions">
+                            <a href="publier.html" class="btn-edit">
+                                <i class="fas fa-plus"></i> Ajouter un produit
+                            </a>
+                            <a href="produits.html" class="btn-edit">
+                                <i class="fas fa-list"></i> Voir tous les produits
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Paramètres du compte -->
+                    <div class="profile-card">
+                        <h2><i class="fas fa-cog"></i> Paramètres du compte</h2>
+                        
+                        <div class="info-group">
+                            <span class="info-label">Notifications</span>
+                            <span class="info-value">Activées</span>
+                        </div>
+                        
+                        <div class="info-group">
+                            <span class="info-label">Confidentialité</span>
+                            <span class="info-value">Profil public</span>
+                        </div>
+                        
+                        <div class="info-group">
+                            <span class="info-label">Langue</span>
+                            <span class="info-value">Français</span>
+                        </div>
+                        
+                        <div class="card-actions">
+                            <button class="btn-edit" id="changePasswordBtn">
+                                <i class="fas fa-key"></i> Changer le mot de passe
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>MarketPlace</h3>
+                    <div class="footer-about">
+                        <p>La plateforme de vente en ligne préférée des particuliers. Vendez et achetez en toute confiance.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liens rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="produits.html">Produits</a></li>
+                        <li><a href="publier.html">Vendre un produit</a></li>
+                        <li><a href="about.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Catégories</h3>
+                    <ul class="footer-links">
+                        <li><a href="produits.html?category=electronics">Électronique</a></li>
+                        <li><a href="produits.html?category=fashion">Mode & Accessoires</a></li>
+                        <li><a href="produits.html?category=home">Maison & Jardin</a></li>
+                        <li><a href="produits.html?category=sports">Sports & Loisirs</a></li>
+                        <li><a href="produits.html?category=vehicles">Véhicules</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Rue du Commerce, Paris</li>
+                        <li><i class="fas fa-phone"></i> +33 1 23 45 67 89</li>
+                        <li><i class="fas fa-envelope"></i> contact@marketplace.fr</li>
+                        <li><i class="fas fa-clock"></i> Lun-Ven: 9h-18h</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 MarketPlace. Tous droits réservés. | <a href="#" style="color: #b0b7c3;">Politique de confidentialité</a> | <a href="#" style="color: #b0b7c3;">Conditions d'utilisation</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ========== PROTECTION DE LA PAGE (SIMULATION) ==========
+        
+        // Vérifier si l'utilisateur est connecté
+        function checkAuth() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            // Mettre à jour le compteur du panier
+            document.getElementById('cartCount').textContent = cart.length;
+            
+            // Mettre à jour l'affichage du menu utilisateur
+            const userIconBtn = document.getElementById('userIconBtn');
+            const userDropdown = document.getElementById('userDropdown');
+            const loginLink = document.getElementById('loginLink');
+            const profileLink = document.getElementById('profileLink');
+            const myProductsLink = document.getElementById('myProductsLink');
+            const logoutLink = document.getElementById('logoutLink');
+            
+            const authCheckMessage = document.getElementById('authCheckMessage');
+            const profileContent = document.getElementById('profileContent');
+            
+            if (currentUser) {
+                // Utilisateur connecté - Afficher le contenu
+                userIconBtn.innerHTML = `<i class="fas fa-user-check"></i>`;
+                loginLink.style.display = 'none';
+                profileLink.style.display = 'block';
+                myProductsLink.style.display = 'block';
+                logoutLink.style.display = 'block';
+                
+                authCheckMessage.style.display = 'none';
+                profileContent.style.display = 'block';
+                
+                // Charger les informations de l'utilisateur
+                loadUserProfile(currentUser);
+            } else {
+                // Utilisateur non connecté - Rediriger vers la page de connexion
+                userIconBtn.innerHTML = `<i class="fas fa-user-circle"></i>`;
+                loginLink.style.display = 'block';
+                profileLink.style.display = 'none';
+                myProductsLink.style.display = 'none';
+                logoutLink.style.display = 'none';
+                
+                authCheckMessage.style.display = 'block';
+                profileContent.style.display = 'none';
+                
+                // Rediriger vers la page de connexion après 3 secondes
+                setTimeout(() => {
+                    window.location.href = 'login.html?redirect=auth';
+                }, 3000);
+            }
+        }
+        
+        // ========== CHARGEMENT DU PROFIL UTILISATEUR ==========
+        
+        function loadUserProfile(currentUser) {
+            // Récupérer les informations complètes de l'utilisateur
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const userData = users.find(u => u.id === currentUser.id);
+            
+            if (!userData) {
+                // Si l'utilisateur n'existe pas dans la base, le déconnecter
+                localStorage.removeItem('currentUser');
+                checkAuth();
+                return;
+            }
+            
+            // Afficher les informations de base
+            document.getElementById('userName').textContent = userData.name;
+            document.getElementById('profileName').textContent = userData.name;
+            document.getElementById('profileEmail').textContent = userData.email;
+            document.getElementById('profilePhone').textContent = userData.phone || 'Non renseigné';
+            
+            // Calculer le nombre de jours depuis l'inscription
+            const createdAt = new Date(userData.createdAt);
+            const now = new Date();
+            const daysSince = Math.floor((now - createdAt) / (1000 * 60 * 60 * 24));
+            document.getElementById('memberSince').textContent = daysSince;
+            document.getElementById('profileSince').textContent = createdAt.toLocaleDateString('fr-FR');
+            
+            // Avatar avec les initiales
+            const initials = userData.name.split(' ').map(n => n[0]).join('').toUpperCase();
+            document.getElementById('userAvatar').textContent = initials;
+            
+            // Calculer les statistiques
+            const products = JSON.parse(localStorage.getItem('products')) || [];
+            const userProducts = products.filter(p => p.seller === userData.name || p.seller === 'Vous');
+            const soldProducts = userProducts.filter(p => p.status === 'sold');
+            
+            document.getElementById('productsCount').textContent = userProducts.length;
+            document.getElementById('salesCount').textContent = soldProducts.length;
+            
+            // Afficher les produits de l'utilisateur
+            displayUserProducts(userProducts);
+        }
+        
+        function displayUserProducts(products) {
+            const productsList = document.getElementById('userProducts');
+            
+            if (products.length === 0) {
+                productsList.innerHTML = `
+                    <li class="product-item">
+                        <div class="product-info">
+                            <h3>Vous n'avez pas encore publié de produits</h3>
+                            <p>Commencez par publier votre premier article !</p>
+                        </div>
+                    </li>
+                `;
+                return;
+            }
+            
+            // Afficher les 5 derniers produits
+            const recentProducts = products.slice(-5).reverse();
+            
+            productsList.innerHTML = recentProducts.map(product => `
+                <li class="product-item">
+                    <div class="product-info">
+                        <h3>${product.title}</h3>
+                        <span class="product-price">${product.price}</span>
+                        <span class="product-status status-active">En vente</span>
+                    </div>
+                    <div>
+                        <button class="btn-edit" onclick="viewProduct('${product.id}')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </li>
+            `).join('');
+        }
+        
+        function viewProduct(productId) {
+            // Dans une vraie application, on redirigerait vers la page du produit
+            alert(`Fonctionnalité de visualisation du produit ${productId}. Dans une vraie application, vous seriez redirigé vers la page du produit.`);
+        }
+        
+        // ========== GESTION DU MENU UTILISATEUR ==========
+        
+        const userIconBtn = document.getElementById('userIconBtn');
+        const userDropdown = document.getElementById('userDropdown');
+        
+        userIconBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            userDropdown.classList.toggle('active');
+        });
+        
+        document.addEventListener('click', () => {
+            userDropdown.classList.remove('active');
+        });
+        
+        userDropdown.addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+        
+        // ========== GESTION DU MENU MOBILE ==========
+        
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+            if (navMenu.style.display === 'flex') {
+                navMenu.style.flexDirection = 'column';
+                navMenu.style.position = 'absolute';
+                navMenu.style.top = '100%';
+                navMenu.style.left = '0';
+                navMenu.style.width = '100%';
+                navMenu.style.backgroundColor = 'white';
+                navMenu.style.padding = '20px';
+                navMenu.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                navMenu.style.gap = '15px';
+            }
+        });
+        
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                navMenu.style.display = 'none';
+            }
+        });
+        
+        // ========== GESTION DU PROFIL ==========
+        
+        // Modifier le profil
+        document.getElementById('editProfileBtn').addEventListener('click', () => {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            
+            if (userIndex === -1) return;
+            
+            const newName = prompt('Nouveau nom complet :', users[userIndex].name);
+            const newPhone = prompt('Nouveau téléphone :', users[userIndex].phone || '');
+            
+            if (newName !== null) {
+                users[userIndex].name = newName;
+                if (newPhone !== null) {
+                    users[userIndex].phone = newPhone;
+                }
+                
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Mettre à jour l'utilisateur courant
+                currentUser.name = newName;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                // Recharger le profil
+                loadUserProfile(currentUser);
+                
+                alert('Profil mis à jour avec succès !');
+            }
+        });
+        
+        // Changer le mot de passe
+        document.getElementById('changePasswordBtn').addEventListener('click', () => {
+            const currentPassword = prompt('Mot de passe actuel :');
+            if (!currentPassword) return;
+            
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            
+            if (userIndex === -1) return;
+            
+            // Vérifier le mot de passe actuel
+            if (users[userIndex].password !== btoa(currentPassword)) {
+                alert('Mot de passe actuel incorrect.');
+                return;
+            }
+            
+            const newPassword = prompt('Nouveau mot de passe :');
+            if (!newPassword || newPassword.length < 8) {
+                alert('Le mot de passe doit contenir au moins 8 caractères.');
+                return;
+            }
+            
+            const confirmPassword = prompt('Confirmez le nouveau mot de passe :');
+            if (newPassword !== confirmPassword) {
+                alert('Les mots de passe ne correspondent pas.');
+                return;
+            }
+            
+            // Mettre à jour le mot de passe
+            users[userIndex].password = btoa(newPassword);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            alert('Mot de passe changé avec succès !');
+        });
+        
+        // Supprimer le compte
+        document.getElementById('deleteAccountBtn').addEventListener('click', () => {
+            if (!confirm('Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible.')) {
+                return;
+            }
+            
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            
+            if (userIndex !== -1) {
+                users.splice(userIndex, 1);
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+            
+            // Supprimer les produits de l'utilisateur
+            const products = JSON.parse(localStorage.getItem('products')) || [];
+            const updatedProducts = products.filter(p => !(p.seller === currentUser.name || p.seller === 'Vous'));
+            localStorage.setItem('products', JSON.stringify(updatedProducts));
+            
+            // Déconnecter l'utilisateur
+            localStorage.removeItem('currentUser');
+            
+            alert('Compte supprimé avec succès.');
+            window.location.href = 'index.html';
+        });
+        
+        // ========== GESTION DU PANIER ==========
+        
+        document.getElementById('cartIcon').addEventListener('click', () => {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            if (cart.length === 0) {
+                alert('Votre panier est vide.');
+            } else {
+                alert(`Vous avez ${cart.length} article(s) dans votre panier.`);
+            }
+        });
+        
+        // ========== INITIALISATION ==========
+        
+        // Vérifier l'authentification au chargement
+        checkAuth();
+    </script>
+</body>
+</html>

@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publier un produit - MarketPlace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Styles généraux réutilisés depuis index.html */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #f72585;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-color: #6c757d;
+            --success-color: #4cc9f0;
+            --border-radius: 10px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background-color: #f9fafb;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header styles (similaires à index.html) */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+        
+        .logo-text span {
+            color: var(--primary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--primary-color);
+        }
+        
+        nav a.active {
+            color: var(--primary-color);
+        }
+        
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-color);
+            bottom: -5px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .cart-icon, .user-icon {
+            position: relative;
+            font-size: 1.3rem;
+            color: var(--dark-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .cart-icon:hover, .user-icon:hover {
+            color: var(--primary-color);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-color);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+        
+        /* Styles spécifiques à la page de publication */
+        .publish-hero {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .publish-hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .publish-hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .publish-section {
+            padding: 60px 0;
+        }
+        
+        .publish-container {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .publish-form-container {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .publish-sidebar {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .form-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .form-title {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--secondary-color);
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        .form-label .required {
+            color: var(--accent-color);
+        }
+        
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-hint {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.85rem;
+            color: var(--gray-color);
+        }
+        
+        .image-upload-area {
+            border: 2px dashed #ddd;
+            border-radius: var(--border-radius);
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .image-upload-area:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(67, 97, 238, 0.02);
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--gray-color);
+            margin-bottom: 15px;
+        }
+        
+        .upload-text {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .upload-subtext {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+        
+        .image-preview {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .preview-item {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .remove-image {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        .price-input-container {
+            position: relative;
+        }
+        
+        .price-input-container::before {
+            content: '€';
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: 600;
+            color: var(--gray-color);
+        }
+        
+        .price-input {
+            padding-left: 35px !important;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .form-submit {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .form-submit:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .tips-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 30px;
+        }
+        
+        .tips-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+        
+        .tips-list {
+            list-style: none;
+        }
+        
+        .tips-list li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .tips-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-color);
+            font-weight: bold;
+        }
+        
+        .requirements-card {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .requirements-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .requirements-list {
+            list-style: none;
+        }
+        
+        .requirements-list li {
+            margin-bottom: 10px;
+            color: var(--gray-color);
+            font-size: 0.95rem;
+        }
+        
+        /* Footer styles */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 70px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background-color: var(--accent-color);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #b0b7c3;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .footer-about p {
+            color: #b0b7c3;
+            margin-bottom: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            text-align: center;
+            color: #b0b7c3;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .publish-container {
+                flex-direction: column;
+            }
+            
+            .publish-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .form-card {
+                padding: 25px;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-actions .btn {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .publish-hero {
+                padding: 40px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-store logo-icon"></i>
+                <div class="logo-text">Market<span>Place</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="produits.html">Produits</a></li>
+                    <li><a href="publier.html" class="active">Vendre</a></li>
+                    <li><a href="about.html">À propos</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <div class="user-icon" id="userIcon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <a href="publier.html" class="btn btn-accent">Publier un article</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="publish-hero">
+        <div class="container">
+            <h1>Vendez vos articles en quelques clics</h1>
+            <p>Remplissez le formulaire ci-dessous pour mettre en vente votre produit. C'est simple, rapide et gratuit.</p>
+        </div>
+    </section>
+
+    <!-- Publication Form Section -->
+    <section class="publish-section">
+        <div class="container publish-container">
+            <!-- Formulaire principal -->
+            <div class="publish-form-container">
+                <div class="form-card">
+                    <h2 class="form-title">Informations du produit</h2>
+                    
+                    <form id="publishForm">
+                        <div class="form-group">
+                            <label class="form-label" for="productTitle">Titre du produit <span class="required">*</span></label>
+                            <input type="text" id="productTitle" class="form-input" placeholder="Ex: iPhone 13 Pro 128GB" required>
+                            <span class="form-hint">Soyez descriptif pour attirer plus d'acheteurs</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="productCategory">Catégorie <span class="required">*</span></label>
+                            <select id="productCategory" class="form-select" required>
+                                <option value="">Sélectionnez une catégorie</option>
+                                <option value="electronics">Électronique</option>
+                                <option value="fashion">Mode & Accessoires</option>
+                                <option value="home">Maison & Jardin</option>
+                                <option value="sports">Sports & Loisirs</option>
+                                <option value="vehicles">Véhicules</option>
+                                <option value="other">Autres</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="productDescription">Description détaillée <span class="required">*</span></label>
+                            <textarea id="productDescription" class="form-textarea" placeholder="Décrivez votre produit en détail : état, caractéristiques, raisons de la vente, etc." required></textarea>
+                            <span class="form-hint">Minimum 50 caractères. Plus votre description est complète, plus vous aurez de chances de vendre.</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Photos du produit <span class="required">*</span></label>
+                            <div class="image-upload-area" id="imageUploadArea">
+                                <div class="upload-icon">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                <div class="upload-text">Cliquez pour télécharger des photos</div>
+                                <div class="upload-subtext">JPG, PNG ou GIF • Maximum 5 photos • 5MB par photo</div>
+                                <input type="file" id="imageUpload" accept="image/*" multiple style="display: none;">
+                            </div>
+                            <div class="image-preview" id="imagePreview"></div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="productPrice">Prix (€) <span class="required">*</span></label>
+                                <div class="price-input-container">
+                                    <input type="number" id="productPrice" class="form-input price-input" placeholder="0,00" min="0" step="0.01" required>
+                                </div>
+                                <span class="form-hint">Prix en euros. Indiquez un prix raisonnable pour vendre plus vite.</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="productCondition">État du produit</label>
+                                <select id="productCondition" class="form-select">
+                                    <option value="new">Neuf (avec étiquette)</option>
+                                    <option value="like-new">Comme neuf</option>
+                                    <option value="good">Bon état</option>
+                                    <option value="fair">État correct</option>
+                                    <option value="needs-repair">À réparer</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="productLocation">Ville</label>
+                                <input type="text" id="productLocation" class="form-input" placeholder="Ex: Paris">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="deliveryOption">Livraison</label>
+                                <select id="deliveryOption" class="form-select">
+                                    <option value="meeting">Remise en main propre</option>
+                                    <option value="shipping">Livraison possible</option>
+                                    <option value="both">Les deux options</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="sellerContact">Coordonnées (optionnel)</label>
+                            <input type="text" id="sellerContact" class="form-input" placeholder="Email ou téléphone pour être contacté">
+                            <span class="form-hint">Ces informations seront visibles uniquement pour les acheteurs sérieux</span>
+                        </div>
+                        
+                        <button type="submit" class="form-submit">Publier l'annonce</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Sidebar avec conseils -->
+            <div class="publish-sidebar">
+                <div class="tips-card">
+                    <h3 class="tips-title">Conseils pour vendre rapidement</h3>
+                    <ul class="tips-list">
+                        <li>Prenez des photos de qualité sous bonne lumière</li>
+                        <li>Soyez honnête sur l'état du produit</li>
+                        <li>Fixez un prix compétitif en consultant les annonces similaires</li>
+                        <li>Répondez rapidement aux messages des acheteurs</li>
+                        <li>Indiquez clairement les modalités de livraison</li>
+                    </ul>
+                </div>
+                
+                <div class="requirements-card">
+                    <h4 class="requirements-title">Règles de publication</h4>
+                    <ul class="requirements-list">
+                        <li>Les articles doivent être conformes à la loi</li>
+                        <li>Pas de produits contrefaits ou illégaux</li>
+                        <li>Respectez les droits d'auteur</li>
+                        <li>Pas de discrimination dans les annonces</li>
+                        <li>Les coordonnées doivent être valides</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>MarketPlace</h3>
+                    <div class="footer-about">
+                        <p>La plateforme de vente en ligne préférée des particuliers. Vendez et achetez en toute confiance.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Liens rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="produits.html">Produits</a></li>
+                        <li><a href="publier.html">Vendre un produit</a></li>
+                        <li><a href="about.html">À propos</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Catégories</h3>
+                    <ul class="footer-links">
+                        <li><a href="produits.html?category=electronics">Électronique</a></li>
+                        <li><a href="produits.html?category=fashion">Mode & Accessoires</a></li>
+                        <li><a href="produits.html?category=home">Maison & Jardin</a></li>
+                        <li><a href="produits.html?category=sports">Sports & Loisirs</a></li>
+                        <li><a href="produits.html?category=vehicles">Véhicules</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Q latin en face de djambo</li>
+                        <li><i class="fas fa-phone"></i> +243 994804481</li>
+                        <li><i class="fas fa-envelope"></i> carsietshifunga@gmail.com</li>
+                        <li><i class="fas fa-clock"></i> Lun-Ven: 9h-18h</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 MarketPlace. Tous droits réservés. | <a href="#" style="color: #b0b7c3;">Politique de confidentialité</a> | <a href="#" style="color: #b0b7c3;">Conditions d'utilisation</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Gestion du panier
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        document.getElementById('cartCount').textContent = cart.length;
+        
+        // Gestion du menu mobile
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+            if (navMenu.style.display === 'flex') {
+                navMenu.style.flexDirection = 'column';
+                navMenu.style.position = 'absolute';
+                navMenu.style.top = '100%';
+                navMenu.style.left = '0';
+                navMenu.style.width = '100%';
+                navMenu.style.backgroundColor = 'white';
+                navMenu.style.padding = '20px';
+                navMenu.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                navMenu.style.gap = '15px';
+            }
+        });
+        
+        // Fermer le menu mobile en cliquant à l'extérieur
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                navMenu.style.display = 'none';
+            }
+        });
+        
+        // Gestion du téléchargement d'images
+        const imageUploadArea = document.getElementById('imageUploadArea');
+        const imageUpload = document.getElementById('imageUpload');
+        const imagePreview = document.getElementById('imagePreview');
+        let uploadedImages = [];
+        
+        imageUploadArea.addEventListener('click', () => {
+            imageUpload.click();
+        });
+        
+        imageUpload.addEventListener('change', (e) => {
+            const files = e.target.files;
+            if (files.length > 5) {
+                alert('Maximum 5 photos autorisées');
+                return;
+            }
+            
+            for (let i = 0; i < Math.min(files.length, 5); i++) {
+                const file = files[i];
+                if (file.size > 5 * 1024 * 1024) {
+                    alert(`L'image ${file.name} dépasse 5MB`);
+                    continue;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    uploadedImages.push(e.target.result);
+                    updateImagePreview();
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        function updateImagePreview() {
+            imagePreview.innerHTML = '';
+            
+            uploadedImages.forEach((image, index) => {
+                const previewItem = document.createElement('div');
+                previewItem.className = 'preview-item';
+                previewItem.innerHTML = `
+                    <img src="${image}" alt="Preview ${index + 1}">
+                    <div class="remove-image" data-index="${index}">×</div>
+                `;
+                imagePreview.appendChild(previewItem);
+            });
+            
+            // Ajouter des écouteurs d'événements pour supprimer les images
+            document.querySelectorAll('.remove-image').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(e.target.getAttribute('data-index'));
+                    uploadedImages.splice(index, 1);
+                    updateImagePreview();
+                });
+            });
+        }
+        
+        // Gestion de la soumission du formulaire
+        const publishForm = document.getElementById('publishForm');
+        
+        publishForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Validation
+            if (uploadedImages.length === 0) {
+                alert('Veuillez télécharger au moins une photo du produit');
+                return;
+            }
+            
+            // Récupérer les données du formulaire
+            const productData = {
+                id: Date.now(),
+                title: document.getElementById('productTitle').value,
+                category: document.getElementById('productCategory').value,
+                description: document.getElementById('productDescription').value,
+                price: document.getElementById('productPrice').value + '€',
+                condition: document.getElementById('productCondition').value,
+                location: document.getElementById('productLocation').value,
+                delivery: document.getElementById('deliveryOption').value,
+                contact: document.getElementById('sellerContact').value,
+                images: uploadedImages,
+                date: new Date().toLocaleDateString('fr-FR'),
+                seller: 'Vous'
+            };
+            
+            // Simuler l'enregistrement (dans un vrai site, on enverrait au serveur)
+            let products = JSON.parse(localStorage.getItem('products')) || [];
+            products.push(productData);
+            localStorage.setItem('products', JSON.stringify(products));
+            
+            // Afficher un message de succès
+            alert('Votre produit a été publié avec succès ! Vous serez redirigé vers la page des produits.');
+            
+            // Réinitialiser le formulaire
+            publishForm.reset();
+            uploadedImages = [];
+            updateImagePreview();
+            
+            // Redirection (simulée)
+            setTimeout(() => {
+                window.location.href = 'produits.html';
+            }, 2000);
+        });
+        
+        // Gestion de l'icône utilisateur
+        document.getElementById('userIcon').addEventListener('click', () => {
+            alert('Fonctionnalité de connexion utilisateur. À implémenter avec un backend.');
+        });
+        
+        // Gestion de l'icône panier
+        document.getElementById('cartIcon').addEventListener('click', () => {
+            alert(`Vous avez ${cart.length} article(s) dans votre panier.`);
+        });
+    </script>
+</body>
+</html>

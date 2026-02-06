@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Déconnexion - MarketPlace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Styles minimalistes pour la page de déconnexion */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #f72585;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-color: #6c757d;
+            --success-color: #4cc9f0;
+            --border-radius: 10px;
+            --box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7ff 0%, #e6e9ff 100%);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .logout-container {
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .logout-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 50px 40px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .logout-icon {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .logout-title {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+        
+        .logout-message {
+            font-size: 1.1rem;
+            color: var(--gray-color);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f0f0f0;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 30px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .logout-info {
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin: 25px 0;
+            text-align: left;
+        }
+        
+        .logout-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logout-info p {
+            color: var(--gray-color);
+            font-size: 0.95rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+            margin: 10px;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: var(--gray-color);
+            font-size: 0.9rem;
+        }
+        
+        .footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Animation de succès */
+        .success-animation {
+            animation: success 0.5s ease;
+        }
+        
+        @keyframes success {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 576px) {
+            .logout-card {
+                padding: 30px 20px;
+            }
+            
+            .logout-title {
+                font-size: 1.8rem;
+            }
+            
+            .logout-icon {
+                font-size: 3rem;
+            }
+            
+            .btn {
+                display: block;
+                width: 100%;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="logout-container">
+        <div class="logout-card" id="logoutCard">
+            <div class="logout-icon">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+            
+            <h1 class="logout-title" id="logoutTitle">Déconnexion en cours...</h1>
+            
+            <div class="loading-spinner" id="loadingSpinner"></div>
+            
+            <p class="logout-message" id="logoutMessage">
+                Nous sommes en train de vous déconnecter de votre compte MarketPlace.
+            </p>
+            
+            <div class="logout-info" id="logoutInfo" style="display: none;">
+                <h3><i class="fas fa-check-circle" style="color: var(--success-color);"></i> Déconnexion réussie</h3>
+                <p>Vous avez été déconnecté avec succès. Pour des raisons de sécurité, nous vous recommandons de fermer votre navigateur si vous utilisez un ordinateur public.</p>
+            </div>
+            
+            <div id="actionButtons" style="display: none;">
+                <a href="index.html" class="btn">Retour à l'accueil</a>
+                <a href="login.html" class="btn btn-outline">Se reconnecter</a>
+            </div>
+            
+            <div class="footer">
+                <p>© 2023 MarketPlace. <a href="index.html">Retour au site</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fonction principale de déconnexion
+        function logoutUser() {
+            // Récupérer les informations de l'utilisateur avant de le déconnecter
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const userName = currentUser ? currentUser.name : 'Utilisateur';
+            
+            // Afficher le message personnalisé
+            document.getElementById('logoutMessage').textContent = 
+                `Déconnexion de ${userName} en cours...`;
+            
+            // Simuler un délai pour l'animation
+            setTimeout(() => {
+                // 1. Supprimer la session utilisateur
+                localStorage.removeItem('currentUser');
+                
+                // 2. Optionnel : Supprimer le panier (selon les préférences)
+                // localStorage.removeItem('cart');
+                
+                // 3. Optionnel : Supprimer les données temporaires
+                // localStorage.removeItem('rememberedEmail');
+                
+                // 4. Mettre à jour l'affichage
+                document.getElementById('logoutTitle').textContent = 'Déconnecté !';
+                document.getElementById('logoutMessage').textContent = 
+                    `Vous avez été déconnecté avec succès. À bientôt sur MarketPlace !`;
+                
+                // Cacher le spinner
+                document.getElementById('loadingSpinner').style.display = 'none';
+                
+                // Afficher les informations de confirmation
+                document.getElementById('logoutInfo').style.display = 'block';
+                
+                // Afficher les boutons d'action
+                document.getElementById('actionButtons').style.display = 'block';
+                
+                // Animation de succès
+                document.getElementById('logoutCard').classList.add('success-animation');
+                
+                // Optionnel : Rediriger automatiquement après un délai
+                setTimeout(() => {
+                    // window.location.href = 'index.html'; // Décommentez pour rediriger automatiquement
+                }, 5000);
+                
+            }, 1500); // Délai de simulation
+        }
+        
+        // Fonction pour vérifier si l'utilisateur est connecté
+        function checkAuthStatus() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            if (!currentUser) {
+                // Si l'utilisateur n'est pas connecté, afficher un message différent
+                document.getElementById('logoutTitle').textContent = 'Non connecté';
+                document.getElementById('logoutMessage').textContent = 
+                    'Vous n\'êtes actuellement pas connecté à un compte MarketPlace.';
+                document.getElementById('loadingSpinner').style.display = 'none';
+                document.getElementById('actionButtons').style.display = 'block';
+                
+                // Changer le texte du bouton
+                const homeBtn = document.querySelector('#actionButtons .btn');
+                if (homeBtn) {
+                    homeBtn.textContent = 'Aller à l\'accueil';
+                }
+            } else {
+                // Lancer la déconnexion
+                logoutUser();
+            }
+        }
+        
+        // Fonction pour annuler la déconnexion (si l'utilisateur change d'avis)
+        function cancelLogout() {
+            if (confirm('Annuler la déconnexion ?')) {
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // Ajouter un bouton d'annulation (optionnel)
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ajouter un écouteur pour la touche Échap
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    cancelLogout();
+                }
+            });
+            
+            // Vérifier l'état de connexion au chargement
+            checkAuthStatus();
+            
+            // Afficher un message de déconnexion sécurisée si nécessaire
+            const isPublicComputer = confirm('Utilisez-vous un ordinateur public ?\n\nCliquez sur OK pour une déconnexion sécurisée (nettoyage complet).\nCliquez sur Annuler pour une déconnexion standard.');
+            
+            if (isPublicComputer) {
+                // Nettoyage complet pour ordinateur public
+                setTimeout(() => {
+                    localStorage.clear(); // Supprime TOUTES les données
+                    sessionStorage.clear(); // Supprime aussi sessionStorage
+                    
+                    document.getElementById('logoutMessage').innerHTML = 
+                        '<strong>Déconnexion sécurisée activée</strong><br>' +
+                        'Toutes les données ont été effacées de ce navigateur.';
+                        
+                    // Afficher des conseils de sécurité
+                    const securityTips = document.createElement('div');
+                    securityTips.className = 'logout-info';
+                    securityTips.innerHTML = `
+                        <h3><i class="fas fa-shield-alt" style="color: var(--accent-color);"></i> Conseils de sécurité</h3>
+                        <p>
+                            <strong>Pour votre sécurité :</strong><br>
+                            1. Fermez toutes les fenêtres du navigateur<br>
+                            2. Effacez l'historique de navigation<br>
+                            3. Ne cochez pas "Se souvenir de moi" sur les ordinateurs publics
+                        </p>
+                    `;
+                    
+                    const logoutInfo = document.getElementById('logoutInfo');
+                    if (logoutInfo.parentNode) {
+                        logoutInfo.parentNode.insertBefore(securityTips, logoutInfo);
+                    }
+                    
+                }, 2000);
+            }
+        });
+        
+        // Fonction pour se reconnecter rapidement
+        function quickReconnect() {
+            const lastUser = JSON.parse(localStorage.getItem('lastUserSession'));
+            if (lastUser && confirm(`Se reconnecter en tant que ${lastUser.name} ?`)) {
+                localStorage.setItem('currentUser', JSON.stringify(lastUser));
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // Sauvegarder la session actuelle avant de déconnecter (pour reconnexion rapide)
+        window.addEventListener('beforeunload', () => {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                localStorage.setItem('lastUserSession', JSON.stringify(currentUser));
+            }
+        });
+    </script>
+</body>
+</html>
